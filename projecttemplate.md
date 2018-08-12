@@ -1,0 +1,28 @@
+# Cookiecutter Project Template
+
+I am a python novice and I did not know where to start until [cookiecutter](https://github.com/audreyr/cookiecutter) crossed my way. It is a command-line utility that creates projects from cookiecutters (project templates). E.g. Python package projects, jQuery plugin projects. 
+
+## cookiecutter-pypackage
+
+[repo](https://github.com/audreyr/cookiecutter-pypackage)
+
+I _blindly_ kickstarted LoSTanSiBlE using this template. It worked well for me: I brought the initial version of the [DepotManager](DepotManager) to run including some pytest. However, the focus was - as the name suggests - creating python packages. 
+
+## cookiecutter-data-science
+
+[repo](https://github.com/drivendata/cookiecutter-data-science)
+
+I continued working on LoSTanSiBLE using a data science template. There are other listed on [audreyr site](https://github.com/audreyr/cookiecutter), in particular [one with the focus on docker](https://github.com/docker-science/cookiecutter-docker-science). IMO, the cookiecutter-data-science template is best suited for my purpose. Below I listed some mods I did.
+
+### Makefile
+Using pure virtualenv and added the parameter `--always-copy`
+```
+## Set up python interpreter environment
+create_environment:
+...
+else
+    @echo ">>> Create a new virtualenv for $(PROJECT_ENV)"
+    @bash -c "virtualenv --always-copy -p $(PYTHON_INTERPRETER) $(PROJECT_ENV)"
+    @echo ">>> New virtualenv created. Activate with:\nsource $(PROJECT_ENV)/bin/activate"
+endif
+```
