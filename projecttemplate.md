@@ -34,3 +34,17 @@ else
     @echo ">>> New virtualenv created. Activate with:\nsource $(PROJECT_ENV)/bin/activate"
 endif
 ```
+
+The following mod let flake8 behave like pyflakes, i.e. no code style checking.
+```
+## Lint using flake8
+lint:
+	flake8 --select F src
+```
+
+This adds testing via pytest to the Makefile. Currently, tox cannot be used, because there is no way to provide parameters to to for the creation of the virtualenv.
+```
+## testing using pytest
+test:
+	pytest -v -ra -rf
+```
