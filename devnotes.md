@@ -36,3 +36,18 @@ does not work when the shared directory is located on the windows host. Rather u
 ```
 virtualend --always-copy my_project
 ```
+
+### Adding images in the GitHub wiki
+
+The GitHub wiki web UI support a dialog where one can specify the image URL. The image can be placed in the repo, which is confusing. If one clones the repo, it will contain stuff not related to the code, but the wiki.
+There are various other ideas where to stores images for linking them in GitHub wiki. 
+
+This [gist](https://gist.github.com/subfuzion/0d3f19c4f780a7d75ba2) and this [blogpost](http://mikehadlow.blogspot.com/2014/03/how-to-add-images-to-github-wiki.html) both describe how to store images within the wiki. I repeat the steps for convenience. 
+
+1. clone your wiki repo
+1. add images to the images folder
+1. reference the images with `[[images/MY_IMAGE.PNG]]` (no backslash or dot before `images`)
+1. commit and push
+1. check page
+
+
