@@ -1,0 +1,12 @@
+# DepotManager
+
+The DepotManager implements the logic of buying and selling stocks and the effect on a bank account's balance. Years ago, when I was a student, I played around with [Merchant of Venice](http://venice.org.nz/) tool. I was amazed by its paper trading module, because it included transaction fees. However, for this project I could not find a similar paper trading functionality or library implementing the German tax on profits and fee structure of my bank. 
+
+## Design
+
+I started from scratch and sketched the UML design using [StarUML](http://staruml.io). I support python code generation by a module one can install. 
+
+
+## Code Generation 
+
+The code generation is simple, but effective. It save some repeated typing of definition. Inheritance works well. Other associations form the design above were not generated. So, I added a appropriate instance variables.
