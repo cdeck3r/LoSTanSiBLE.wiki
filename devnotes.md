@@ -16,8 +16,7 @@ git checkout mdl-docker/master -- Dockerfile
 
 ### Merge Dockerfile updates from other repo into my master
 
-*<to be completed>*
-
+_to be completed_
 
 ### Install StarUML3 under Windows without Installer
 
