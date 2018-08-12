@@ -9,3 +9,6 @@ The fees have a significant impact on my investment decisions. In a [survey on o
 For a stock to run 5% up, it may take some time. Afterwards, half of the gross profit is eaten up by tax and fees. The effort it takes to observe the stock and then sell it at the right time, is almost not worth the result. Please note, this is a consequence of the low order volume. Investing EUR 10.000,- for the same stock will result in a net profit of EUR 365,-.
 
 Most online brokers have a minimum fee according to the volume. So, the situation get worse. My broker takes EUR 9,90 per order if the volume is below EUR 2000,-. In the example above my net profit would be EUR 17,50.
+
+**Key takeaway**
+> For low volume trading, the order fees reduce significantly the gross profit of the target group.
