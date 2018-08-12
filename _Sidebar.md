@@ -6,6 +6,7 @@
 
 * [DepotManager Design](DepotManager)
 * [Python Project Template](projecttemplate)
+* [Depot tax calculation](taxcalculation)
 
 **Journal**
 
