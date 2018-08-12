@@ -1,4 +1,4 @@
-# Order fees
+# Order / Transaction Fees
 
 The fees have a significant impact on my investment decisions. In a [survey on online brokers](https://discountbroker-vergleich.de/ordergebuehren-vergleich-inklusive-fremdkosten/), the the minimum regular order / transaction fee I could find is about EUR 5,- in Germany. (OnGiro is an surprising exception, but does not currently support OTC.) Regular means I do not account for new customer / special offer discount. With a volume of EUR 1000,- to invest, a buy and sell order costs you about EUR 10,-. Additionally, there is a 25% tax on all profits. Here is the complete example: 
 
