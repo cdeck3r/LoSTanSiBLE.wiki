@@ -1,9 +1,11 @@
 [Home](Home)
 
-[Example on Order Fees](orderfees)
+* [Example on Order Fees](orderfees)
 
-***
-DepotManager Design
+Details of Implementation (DoI)
 
-***
-[Development Notes](devnotes)
+* [DepotManager Design](DepotManager)
+
+Journal
+
+* [Development Notes](devnotes)
