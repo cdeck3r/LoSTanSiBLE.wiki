@@ -12,7 +12,15 @@ I _blindly_ kickstarted LoSTanSiBlE using this template. It worked well for me: 
 
 [repo](https://github.com/drivendata/cookiecutter-data-science)
 
-I continued working on LoSTanSiBLE using a data science template. There are other listed on [audreyr site](https://github.com/audreyr/cookiecutter), in particular [one with the focus on docker](https://github.com/docker-science/cookiecutter-docker-science). IMO, the cookiecutter-data-science template is best suited for my purpose. Below I listed some mods I did.
+I continued working on LoSTanSiBLE using a data science template. There are other listed on [audreyr site](https://github.com/audreyr/cookiecutter), in particular [one with the focus on docker](https://github.com/docker-science/cookiecutter-docker-science). IMO, the cookiecutter-data-science template is best suited for my purpose. 
+
+**Usage:**
+```
+make create_environment
+make requirements
+```
+
+Below I listed some mods I did.
 
 ### Makefile
 Using pure virtualenv and added the parameter `--always-copy`
