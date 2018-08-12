@@ -5,6 +5,7 @@
 **Details of Implementation (DoI)**
 
 * [DepotManager Design](DepotManager)
+* [Python Project Template](projecttemplate)
 
 **Journal**
 
