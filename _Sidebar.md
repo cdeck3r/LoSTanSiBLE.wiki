@@ -1,6 +1,7 @@
 [Home](Home)
 
 * [Example on Order Fees](orderfees)
+* [Development Environment](devenv)
 
 **Details of Implementation (DoI)**
 
