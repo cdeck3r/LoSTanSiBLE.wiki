@@ -40,3 +40,5 @@ Please be aware of the following limitations
 * An instance of an `OrderBook` class may serve multiple `Depot` instances. However, the stock identifier serves as single criteria to distinguish between orders from different `Depot` instances. 
 
 **WARNING:** Multiple `Depot` instances with the same stock identifier which utilize the same `OrderBook` instance will unintentionally effect each other. In this case, please separate them by instantiate multiple `OrderBook` instances, one for each `Depot` instance with the same stock identifier.
+
+An example how to trade multiple stock using single-stock `Depot` instance is describe here: [Multi Stock Trading](multistocktrading)
