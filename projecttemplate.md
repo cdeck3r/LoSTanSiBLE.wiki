@@ -23,7 +23,28 @@ make requirements
 Below I listed some mods I did.
 
 ### Makefile
-Using pure virtualenv and added the parameter `--always-copy`
+
+Note: call the help target to see all available targets and some doc contained in the Makefile.
+
+```
+make help
+
+Available rules:
+
+clean               Delete all compiled Python files
+create_environment  Set up python interpreter environment
+data                Make Dataset
+freeze              freeze current venv
+lint                Lint using flake8
+requirements        Install Python Dependencies
+sync_data_from_s3   Download Data from S3
+sync_data_to_s3     Upload Data to S3
+test                testing using pytest
+test_environment    Test python environment is setup correctly
+```
+
+Using pure virtualenv and add the parameter `--always-copy`. 
+Latter is required if a virtualenv is created on a windows shared directory.
 ```
 ## Set up python interpreter environment and install the requirements.txt
 create_environment: test_environment requirements.txt
