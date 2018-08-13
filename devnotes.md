@@ -2,6 +2,11 @@
 
 This is little notebook keeping an unordered list of things I have encounted when developing LoSTanSible.
 
+### Docker Contain utilizing a Windows Share
+
+Note that under Windows not every directory can be used as shared folder. 
+The host directory specified in `-v <host dir>:<container dir>` must be a subdir of `C:\Users\<username>\`.
+
 ### Checkout Dockerfile from other repo into my master
 
 The Dockerfile from waleeka's modern-deep-learning-docker Github repo served as a basis for my ow setup. Below I list the steps how to retrieve the Dockerfile from the repo instead of copy&paste.
