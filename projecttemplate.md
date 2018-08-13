@@ -46,5 +46,5 @@ This adds testing via pytest to the Makefile. Currently, tox cannot be used, bec
 ```
 ## testing using pytest
 test:
-	pytest -v -ra -rf
+	pytest -v -ra -rf -x
 ```
