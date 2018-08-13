@@ -1,6 +1,6 @@
 # DepotManager
 
-The DepotManager implements the logic of buying and selling stocks and the effect on a bank account's balance. Years ago, when I was a student, I played around with [Merchant of Venice](http://venice.org.nz/) tool. I was amazed by its paper trading module, because it included transaction fees. However, for this project I could not find a similar paper trading functionality or library implementing the German tax on profits and fee structure of my bank.
+The DepotManager implements the logic of buying and selling shares of a single stock and the effect on a broker account's balance. Years ago, when I was a student, I played around with [Merchant of Venice](http://venice.org.nz/) tool. I was amazed by its paper trading module, because it included transaction fees. However, for this project I could not find a similar paper trading functionality or library implementing the German tax on profits and fee structure of my broker.
 
 ## Design
 
@@ -31,3 +31,12 @@ class Depot:
     def sell(self, date, shares, price):
         pass
 ```
+
+## Limitations
+
+Please be aware of the following limitations
+
+* An instance of the `Depot` class can only handle a single stock. The stock is provided in its constructor and cannot be altered afterwards.
+* An instance of an `OrderBook` class may serve multiple `Depot` instances. However, the stock identifier serves as single criteria to distinguish between orders from different `Depot` instances. 
+
+**WARNING:** Multiple `Depot` instances with the same stock identifier which utilize the same `OrderBook` instance will unintentionally effect each other. In this case, please separate them by instantiate multiple `OrderBook` instances, one for each `Depot` instance with the same stock identifier.
