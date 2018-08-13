@@ -25,14 +25,23 @@ Below I listed some mods I did.
 ### Makefile
 Using pure virtualenv and added the parameter `--always-copy`
 ```
-## Set up python interpreter environment
-create_environment:
+## Set up python interpreter environment and install the requirements.txt
+create_environment: test_environment requirements.txt
 ...
 else
     @echo ">>> Create a new virtualenv for $(PROJECT_ENV)"
-    @bash -c "virtualenv --always-copy -p $(PYTHON_INTERPRETER) $(PROJECT_ENV)"
+    test -d $(PROJECT_ENV) || virtualenv --always-copy -p $(PYTHON_INTERPRETER) $(PROJECT_ENV)
+    $(PROJECT_ENV)/bin/pip install -Ur requirements.txt
+    touch $(PROJECT_ENV)/bin/activate
     @echo ">>> New virtualenv created. Activate with:\nsource $(PROJECT_ENV)/bin/activate"
 endif
+```
+
+Additionally, the following target freezes the current python environment
+```
+## freeze current python environment
+freeze:
+    source ${PROJECT_ENV}/bin/activate && ${PROJECT_ENV}/bin/pip freeze > requirements.txt
 ```
 
 The following mod let flake8 behave like pyflakes, i.e. no code style checking.
