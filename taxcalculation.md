@@ -2,10 +2,10 @@
 
 As mentioned in the [introductory example](orderfees) there is a 25% tax on gross profits. The calculation is not trivial. Therefore, I limit the DepotManager's capability to a _single-stock-only_ depot. The depot can only keep track of a single stock. Manage several stocks must utilize several instances of the `Depot` class.
 
-## Step 1: Tax Calculation at a Sell Order
+## Step 1: Tax Calculation after Sell Order
 
 A depot only contains a single stock. Each depot calculates the tax separately.
-The `Depot` object calls the tax calc each time when a sell order is executed.
+The `Depot` object calls the tax calc function each time when a sell order is executed.
 
 1. total order volume sum of all buy orders in orderbook, _tot_buy_
 1. total order volume sum of all sell orders in orderbook, _tot_sell_
