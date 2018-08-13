@@ -18,13 +18,16 @@ The code generation is simple, but effective. It save some repeated typing of de
 class Depot:
     """Depot handles all buying and selling of stocks."""
     def __init__(self):
-        self.bank = None
+        self.broker = None
         self.orderbook = None
+        self.stock = None
 
-    def buy(self, stock, shares, price):
+    def Depot(self, broker, orderbook, stock):
         pass
 
-    def sell(self, stock, shares, price):
+    def buy(self, date, shares, price):
         pass
 
+    def sell(self, date, shares, price):
+        pass
 ```
