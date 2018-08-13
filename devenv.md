@@ -5,8 +5,8 @@ Data exchange between docker container and Win10 box is done via a shared direct
 
 List of artifacts in the dev environment
 
-* Docker
-* Image: [Modern Deep Learning Docker Image](https://github.com/waleedka/modern-deep-learning-docker
+* [Docker](https://www.docker.com/)
+* Image: [Modern Deep Learning Docker Image](https://github.com/waleedka/modern-deep-learning-docker)
 * cookiecutter template: [cookiecutter-data-science](https://github.com/drivendata/cookiecutter-data-science)
 * Editor: [atom portable](https://github.com/garethflowers/atom-portable)
 
