@@ -4,7 +4,7 @@ The DepotManager implements the logic of buying and selling shares of a single s
 
 ## Design
 
-I started from scratch and sketched the UML design using [StarUML](http://staruml.io). I support python code generation by a module one can install.
+I started from scratch and sketched the UML design using [StarUML](http://staruml.io). It supports python code generation using the appropriate module from StarUML's extension manager.
 
 [[/images/DepotManager.png|DepotManager UML design]]
 
@@ -36,7 +36,7 @@ class Depot:
 
 Please be aware of the following limitations
 
-* An instance of the `Depot` class can only handle a single stock. The stock is provided in its constructor and cannot be altered afterwards.
+* An instance of the `Depot` class can only handle a single stock. The stock is provided in its constructor and cannot be altered afterwards. This limitation is motivated by the complexity of the [tax calculation](taxcalculation).
 * An instance of an `OrderBook` class may serve multiple `Depot` instances. However, the stock identifier serves as single criteria to distinguish between orders from different `Depot` instances. 
 
 **WARNING:** Multiple `Depot` instances with the same stock identifier which utilize the same `OrderBook` instance will unintentionally effect each other. In this case, please separate them by instantiate multiple `OrderBook` instances, one for each `Depot` instance with the same stock identifier.
