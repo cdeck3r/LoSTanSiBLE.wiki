@@ -10,7 +10,7 @@ I started from scratch and sketched the UML design using [StarUML](http://starum
 
 ## Code Generation
 
-The code generation is simple, but effective. It save some repeated typing of definition. Inheritance works well. Other associations form the design above were not generated. So, I added a appropriate instance variables. The example below shows the generated code of the class `Depot`.
+The code generation is simple. It saves some repeated typing of class and method definitions. Inheritance works well. Other associations from the design above were not generated. So, I added a appropriate instance variables. The example below shows the generated code of the class `Depot`.
 
 ```
 #-*- coding: utf-8 -*-
@@ -39,6 +39,6 @@ Please be aware of the following limitations
 * An instance of the `Depot` class can only handle a single stock. The stock is provided in its constructor and cannot be altered afterwards. This limitation is motivated by the complexity of the [tax calculation](taxcalculation).
 * An instance of an `OrderBook` class may serve multiple `Depot` instances. However, the stock identifier serves as single criteria to distinguish between orders from different `Depot` instances. 
 
-**WARNING:** Multiple `Depot` instances with the same stock identifier which utilize the same `OrderBook` instance will unintentionally effect each other. In this case, please separate them by instantiate multiple `OrderBook` instances, one for each `Depot` instance with the same stock identifier.
+**WARNING:** Multiple `Depot` instances with the _same_ stock identifier which utilize the same `OrderBook` instance will unintentionally effect each other. In this case, please separate them by multiple `OrderBook` instances, one for each `Depot` instance with the same stock identifier.
 
 An example how to trade multiple stock using single-stock `Depot` instance is describe here: [Multi Stock Trading](multistocktrading)
