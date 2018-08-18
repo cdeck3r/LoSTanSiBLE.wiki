@@ -6,19 +6,19 @@ I am a python novice and I did not know where to start until [cookiecutter](http
 
 [repo](https://github.com/audreyr/cookiecutter-pypackage)
 
-I _blindly_ kickstarted LoSTanSiBlE using this template. It worked well for me: I brought the initial version of the [DepotManager](DepotManager) to run including some pytest. However, the focus was - as the name suggests - creating python packages. 
+I _blindly_ kickstarted LoSTanSiBlE using this template. It worked well for me: I implemented the initial version of the [DepotManager](DepotManager) including some pytest. However, the focus was - as the name suggests - creating python packages. 
 
 ## cookiecutter-data-science
 
 [repo](https://github.com/drivendata/cookiecutter-data-science)
 
-I continued working on LoSTanSiBLE using a data science template. There are other listed on [audreyr site](https://github.com/audreyr/cookiecutter), in particular [one with the focus on docker](https://github.com/docker-science/cookiecutter-docker-science). IMO, the cookiecutter-data-science template is best suited for my purpose. 
+I continued working on LoSTanSiBLE using this data science template. There are other listed on [audreyr site](https://github.com/audreyr/cookiecutter), in particular [one with the focus on docker](https://github.com/docker-science/cookiecutter-docker-science). IMHO, the cookiecutter-data-science template is best suited for my purpose. 
 
 **Usage:**
 ```
 make create_environment
-make requirements
 ```
+It will create a virtualenv and install the dependencies from `requirements.txt` therein. For latter, the 'Makefile' mod I did in the `create_environment` target is required.
 
 Below I listed some mods I did.
 
