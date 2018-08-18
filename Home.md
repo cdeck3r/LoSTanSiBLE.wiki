@@ -19,7 +19,9 @@ For this group of traders, LoSTanSiBLE aims to provide some algorithmic support.
 
 > ansible - a fictional device for instantaneous communication. [Source](https://www.urbandictionary.com/define.php?term=ansible&utm_source=search-action)
 
-Basically, I want to indicate with the project's name a specific type stock market trading, where a trader does not have access to an _ansible_, which will free the trader from the constraints described above.  
+In high frequency algorithmic trading, traders almost appear to have such an _ansible_. The technology invest in this area aims at minimizing communication delay and therewith freeing traders from this constraint. In this context, the _ansible effect_ means that trading is free of external constraints (e.g. capital, time, delay) and only involves the pure stock values. 
+
+The project's name shall point to a specific type stock market trading, where traders have lost the _ansible effect_. In this situation traders are constrained in multiple ways: by their own investment capital, by their time, by decision and communication delays.  
 
 ## About
 
