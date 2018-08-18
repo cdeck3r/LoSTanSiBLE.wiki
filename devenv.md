@@ -1,7 +1,7 @@
 # Development Environment
 
-My development environment is a Win10 box. All dev activities happen within docker container. The container spins up with all tools and provides a `bash` as a CLI.
-Data exchange between docker container and Win10 box is done via a shared directory. I installed a data science cookiecutter project template. My editor of choice for this project is atom.
+My development environment is a Win10 box. All dev activities happen within a docker container. The container spins up with all tools and provides a `bash` as a CLI.
+A shared directory helps to exchange data between the docker container and the Win10 box. I installed a data science cookiecutter project template. My editor of choice for this project is atom.
 
 List of artifacts in the dev environment
 
