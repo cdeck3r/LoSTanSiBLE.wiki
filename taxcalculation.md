@@ -30,7 +30,7 @@ The `Depot` object knows a variable _TAX_. Note the all caps writing. _TAX_ stor
 * if _tax_ > 0, 
     * _delta_tax_ = _tax_ - _TAX_ // _delta_tax_ is the tax of the current sell order
     * _TAX_ = _tax_ // store the overall tax 
-* if _tax_ < 0, _loss_tax_ = _tax_==0 ? -_TAX_ : _tax_  
+* if _tax_ < 0, _loss_tax_ = (_tax_==0) ? -_TAX_ : _tax_  
 
 ## Step 3: Tax and Balance
 
