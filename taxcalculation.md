@@ -9,8 +9,8 @@ The `Depot` object calls the tax calc function each time when a sell order is ex
 
 1. total order volume sum of all buy orders in orderbook, _tot_buy_
 1. total order volume sum of all sell orders in orderbook, _tot_sell_
-1. total worth of depot at the date of tax calc, _depot_
-1. compute _gross_profit_ = _tot_buy_ - _tot_sell_ - _depot_
+1. total worth of depot at the date of tax calc, _tot_depot_
+1. compute _gross_profit_ = _tot_buy_ - _tot_sell_ - _tot_depot_
 1. compute _tax_ = 0.25 * _gross_profit_ 
 
 ## Step 2: Tax debt and _tax_ over Time
