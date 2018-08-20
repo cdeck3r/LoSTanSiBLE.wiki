@@ -9,9 +9,9 @@ The `Depot` object calls the tax calc function each time when a sell order is ex
 
 1. total order volume sum of all buy orders in orderbook, _tot_buy_
 1. total order volume sum of all sell orders in orderbook, _tot_sell_
-1. total worth of depot at the date of tax calc, _tot_depot_
-1. compute _gross_profit_ = _tot_buy_ - _tot_sell_ - _tot_depot_
-1. compute _tax_ = 0.25 * _gross_profit_ 
+1. total worth of depot at the date of tax calc, _tot_depot_ = mean( stocks' buy price ) * _tot_shares_depot_  
+1. compute overall _gross_profit_ = _tot_sell_ - (_tot_buy_ - _tot_depot_)
+1. compute overall _tax_ = 0.25 * _gross_profit_ 
 
 ## Step 2: Tax debt and _tax_ over Time
 
@@ -23,22 +23,30 @@ _gross_profit_:
 The sign of _gross_profit_ affects _tax_ accordingly.
 
 * if _tax_ > 0, we pay taxes
-* if _tax_ < 0, we do not pay tax, but get a  tax refund, reducing the realized loss effectively.
+* if _tax_ < 0, we do not pay tax, but get a tax refund, reducing the realized loss effectively.
 
 The `Depot` object knows a variable _TAX_. Note the all caps writing. _TAX_ stores the tax debt.
 
-* if _tax_ > 0, _TAX_ += _tax_
-* if _tax_ < 0, _loss_tax_ = min(_TAX_, |_tax_|); _TAX_ += _tax_; 
-* Always: _TAX_ = max(_TAX_, 0)
+* if _tax_ > 0, 
+    * _delta_tax_ = _tax_ - _TAX_ // _delta_tax_ is the tax of the current sell order
+    * _TAX_ = _tax_ // store the overall tax 
+* if _tax_ < 0, _loss_tax_ = _tax_==0 ? -_TAX_ : _tax_  
 
 ## Step 3: Tax and Balance
 
-Finally, in the last of handling tax, we need to compute a new account balance, _balance_.
+Finally, as the last step of handling tax, we need to compute a new account balance, _balance_.
 
-* if _tax_ > 0, _balance_ -= _tax_
-* if _tax_ < 0, _balance_ += _loss_tax_ 
+* if _tax_ > 0, _balance_ -= _delta_tax_
+* if _tax_ < 0, 
+    * _balance_ -= max(_loss_tax_, -_TAX_) // we get a max refund of already paid tax
+    * _TAX_ += _loss_tax_ // we compute the new tax debt
+
+* Always: _TAX_ = max(_TAX_, 0)
+
+The non-linear max-Operator ensures that a positive tax debt is kept and a negative tax debt is annihilated.
+The overall loss is always computed across all buy and sell orders within the `Broker`.
 
 At the end of the year, we may have a one of the following situations
 
 * _TAX_ > 0: the sum of tax we have paid throughout the year. 
-* _TAX_ = 0: nothing to pay
+* _TAX_ = 0: no tax debt left
