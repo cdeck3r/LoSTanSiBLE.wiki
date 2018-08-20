@@ -36,7 +36,7 @@ The `Depot` object knows a variable _TAX_. Note the all caps writing. _TAX_ stor
 Finally, in the last of handling tax, we need to compute a new account balance, _balance_.
 
 * if _tax_ > 0, _balance_ -= _tax_
-* if _tax_ > 0, _balance_ += _loss_tax_ 
+* if _tax_ < 0, _balance_ += _loss_tax_ 
 
 At the end of the year, we may have a one of the following situations
 
