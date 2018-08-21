@@ -9,9 +9,16 @@ The `Depot` object calls the tax calc function each time when a sell order is ex
 
 1. total order volume sum of all buy orders in orderbook, _tot_buy_
 1. total order volume sum of all sell orders in orderbook, _tot_sell_
-1. total worth of depot at the date of tax calc, _tot_depot_ = mean( stocks' buy price ) * _tot_shares_depot_  
+1. total worth of depot at the date of tax calc, _tot_depot_ = mean( shares' buy price ) * _tot_shares_depot_  
 1. compute overall _gross_profit_ = _tot_sell_ - (_tot_buy_ - _tot_depot_)
 1. compute overall _tax_ = 0.25 * _gross_profit_ 
+
+**Note:** The depot's worth is calculated using mean. Actually, when stocks are sold, the FIFO rule applies, i.e. the stocks bought first are sold first. This decides what price is used when calculated the profit. However, this requires a lot of management for an implementation. In LoSTanSiBLE, when we buy stock's shares, we will sell them all before we buy the next one. In this situation, _tot_depot_ will be 0, because _tot_shares_depot_ = 0. As a consequence, calculation of _tot_depot_ does not biased the tax calc, again, only in the situation when we sell all shares before we buy new ones. In other cases, we take the mean of shares' buy prices. Typical options are 
+
+* mean(shares' buy price) - tax approaches a more accurate value when number of stock orders increases
+* min(shares' buy price) - tax is overestimated, expected too high
+* max(shares' buy price) - tax is underestimated, expected too low
+* last transaction's price - _tot_depot_ depends directly on the current stock (sell) price
 
 ## Step 2: Tax debt and _tax_ over Time
 
