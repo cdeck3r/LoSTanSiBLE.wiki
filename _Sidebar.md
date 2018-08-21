@@ -2,6 +2,11 @@
 
 * [Trello board](https://trello.com/b/5fn9O35r)
 * [Example on Order Fees](orderfees)
+
+**Details of Design (DoD)**
+
+* Problem Statement
+* Overall System Design
 * [Development Environment](devenv)
 
 **Details of Implementation (DoI)**
