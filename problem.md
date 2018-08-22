@@ -1,6 +1,10 @@
-# Problem Context
+# Problem Statement
 
-Due to the limited budget, the trader will only invest in a _single stock_ in order to keep order fees at a minimum. Limited resources constrain the trader to place orders only for the next business day. 
+We describe details of the context and a specifically formulated problem. We show the timely sequence of events when the buy/sell signals are available and orders can be placed.
+
+## Problem Context
+
+Due to the limited budget, the trader will only _invest in a single stock_ in order to keep order fees at a minimum. Limited resources constrain the trader to place orders only for the next business day. 
 By design, LoSTanSiBLE utilizes a single technical chart indicator to derive buy/sell signals.
 This makes the system easy to understand. However, in this situation it is fatal, if the indicator gives false signals. 
 
