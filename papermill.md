@@ -1,14 +1,32 @@
 # Automating Jupyter Notebooks using papermill
 
-An [article on medium](https://medium.com/netflix-techblog/notebook-innovation-591ee3221233) by Netflix introduced papermill. [Papermill](https://github.com/nteract/papermill) parameterizes, executes, and analyzes notebooks.
+An [article on medium](https://medium.com/netflix-techblog/notebook-innovation-591ee3221233) by Netflix introduced papermill. [Papermill](https://github.com/nteract/papermill) parameterizes, executes, and analyzes jupyter notebooks.
 
 ## Installation
 
-Install procedure is straight forward using `pip install papermill`. However, in the context of my [containerized development environment](), installation in `virtualenv` fails. 
+Install procedure is straight forward using `pip install papermill`. However, in the context of my [containerized development environment](devenv), installation in `virtualenv` fails. The reason is probably that the jupyter python environment and the virtualenv python environment do not smoothly work together. Running `papermill` in virtualenv will result in a `ipython_launcher not found`.
+
+However, installing `papermill` in a jupyter environment results in a proper operation. A working procedure is therefore: installing first `papermill` in jupyter and afterwards run a jupyter notebook using `papermill`. The following jupyter notebook will install `papermill` in the appropriate environment.
+
+```python
+# file: install_papermill.ipynb
+# Install a pip module in the current Jupyter kernel
+
+import sys
+
+try:
+    import papermill as pm
+except ImportError as err:
+    print("Handling run-time error: ", err)
+    print("Will now install missing module.")
+    !{sys.executable} -m pip install papermill
+```
 
 ## Run Notebook using Papermill
 
-```
+The following script installs first `papermill` in the jupyter kernel and afterwards runs another notebook using `papermill`.
+
+```bash
 export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
 
