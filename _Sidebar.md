@@ -15,6 +15,7 @@
 * [Python Project Template](projecttemplate)
 * [Depot tax calculation](taxcalculation)
 * [Multi Stock Trading](multistocktrading)
+* [Run Jupyter Notebooks w/ Params](papermill)
 
 **Journal**
 
