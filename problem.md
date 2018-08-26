@@ -1,12 +1,22 @@
 # Problem Statement
 
-We describe details of the context and a specifically formulated problem. 
+First, we refine the previously idea of LoSTanSiBLE and describe details of the context. Finally, we state the concrete problem. 
 
 ## Problem Context
 
 Due to the limited budget, the trader will only _invest in a single stock_ in order to keep order fees at a minimum. Limited resources constrain the trader to place orders only for the next business day. 
 By design, LoSTanSiBLE utilizes a single technical chart indicator to derive buy/sell signals.
 This makes the system easy to understand. However, in this situation it is fatal, if the indicator gives false signals. 
+
+These are the key facts about LoSTanSiBLE context
+
+* Single stock only. 
+* Account is loaded with an initial balance. No recharge permitted. 
+* A single technical chart indicator generates buy and sell signals once at the end of business day.
+* When a buy signal happens, LoSTanSiBLE buys shares at the next business day.
+* When a sell signal happens, LoSTanSiBLE sell shares at the next business day.
+* BUY action: buy as many shares as the available balance allows.
+* SELL action: always sell all shares.
 
 ## Problem formulation
 
