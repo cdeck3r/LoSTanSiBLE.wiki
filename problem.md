@@ -8,7 +8,7 @@ Due to the limited budget, the trader will only _invest in a single stock_ in or
 By design, LoSTanSiBLE utilizes a single technical chart indicator to derive buy/sell signals.
 This makes the system easy to understand. However, in this situation it is fatal, if the indicator gives false signals. 
 
-These are the key facts about LoSTanSiBLE context
+These are the key assumptions of the LoSTanSiBLE context:
 
 * Single stock only. 
 * Account is loaded with an initial balance. No recharge permitted. 
@@ -18,7 +18,7 @@ These are the key facts about LoSTanSiBLE context
 * BUY action: buy as many shares as the available balance allows.
 * SELL action: always sell all shares.
 
-## Problem formulation
+## Problem Formulation
 
 As the result of the previously describe context, we will formulate the following problem statement:
 
