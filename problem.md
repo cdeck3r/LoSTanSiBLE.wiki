@@ -2,7 +2,7 @@
 
 First, we refine the previously idea of LoSTanSiBLE and describe details of the context. Finally, we state the concrete problem. 
 
-## Problem Context
+## Problem Context and Assumptions
 
 Due to the limited budget, the trader will only _invest in a single stock_ in order to keep order fees at a minimum. Limited resources constrain the trader to place orders only for the next business day. 
 By design, LoSTanSiBLE utilizes a single technical chart indicator to derive buy/sell signals.
