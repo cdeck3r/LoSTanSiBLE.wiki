@@ -1,6 +1,6 @@
 # Problem Statement
 
-We describe details of the context and a specifically formulated problem. We show the timely sequence of events when the buy/sell signals are available and orders can be placed.
+We describe details of the context and a specifically formulated problem. 
 
 ## Problem Context
 
@@ -19,9 +19,3 @@ This comprises
 * fine-tuning of the parameters of the technical chart indicator, and 
 * a safeguard against false signals
 
-## Trading Intervals
-
-Trading runs in intervals. 
-LoSTanSiBLE computes buy and sell signals at the end of business day for the next business day. 
-
-tbd.
