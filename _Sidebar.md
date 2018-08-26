@@ -6,6 +6,7 @@
 **Details of Design (DoD)**
 
 * [Problem Statement](problem)
+* [Modeling Notation](model)
 * Overall System Design
 * [Development Environment](devenv)
 
