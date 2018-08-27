@@ -13,37 +13,41 @@ tbd.
 
 The buy/sell signals are derived from a [technical indicator](https://en.wikipedia.org/wiki/Technical_indicator) of the technical chart analysis. Let's call the technical indicator as _I_.
 
-```
-I(t) = BUY, at time t the indicator generates a buy signal. 
-I(t) = SELL, at time t the indicator generates a sell signal. 
-```
+![\begin{array}{lcl}
+I(t) &=&  \text{BUY}, \text{at time } t \text{ the indicator generates a buy signal.} \\
+I(t) &=&  \text{SELL}, \text{at time } t \text{ the indicator generates a sell signal.} 
+\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20I%28t%29%20%26%3D%26%20%5Ctext%7BBUY%7D%2C%20%5Ctext%7Bat%20time%20%7D%20t%20%5Ctext%7B%20the%20indicator%20generates%20a%20buy%20signal.%7D%20%5C%5C%20I%28t%29%20%26%3D%26%20%5Ctext%7BSELL%7D%2C%20%5Ctext%7Bat%20time%20%7D%20t%20%5Ctext%7B%20the%20indicator%20generates%20a%20sell%20signal.%7D%20%5Cend%7Barray%7D)
+
 As a result, we define the following sets comprising all times t at which the indicator generates a signal.
-```
-t_buy = { t : I(t) = BUY }
-t_sell = { t : I(t) = SELL }
-```
-The elements of t_buy and t_sell can be ordered.
-```
-t_buy,0 < t_buy,1 < ..< t_buy,k < t_buy,k+1 < .. < t_buy,n 
-where t_buy,k happens before t_buy,k+1 
-```
-The same applies for t_sell,n. 
+
+![\begin{array}{lcl}
+t_{buy} &=&  \{ t: I(t) = \text{BUY}\} \\
+t_{sell} &=& \{ t: I(t) = \text{SELL}\}
+\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20t_%7Bbuy%7D%20%26%3D%26%20%5C%7B%20t%3A%20I%28t%29%20%3D%20%5Ctext%7BBUY%7D%5C%7D%20%5C%5C%20t_%7Bsell%7D%20%26%3D%26%20%5C%7B%20t%3A%20I%28t%29%20%3D%20%5Ctext%7BSELL%7D%5C%7D%20%5Cend%7Barray%7D)
+
+
+The elements of ![t_buy](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%7D) 
+and ![t_sell](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%7D) can be ordered.
+
+![\begin{array}{c}
+t_{buy,0} < t_{buy,1} < .. < t_{buy,k} < t_{buy,k+1} < .. < t_{buy,n} , \\
+\text{where } t_{buy,k} \text{ happens before } t_{buy,k+1} 
+\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Bc%7D%20t_%7Bbuy%2C0%7D%20%3C%20t_%7Bbuy%2C1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Ck%7D%20%3C%20t_%7Bbuy%2Ck&plus;1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Cn%7D%20%2C%20%5C%5C%20%5Ctext%7Bwhere%20%7D%20t_%7Bbuy%2Ck%7D%20%5Ctext%7B%20happens%20before%20%7D%20t_%7Bbuy%2Ck&plus;1%7D%20%5Cend%7Barray%7D)
+
+The same applies for ![t_sell,n](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%2Cn%7D). 
 
 The technical indicator alternates buy and sell signals with each other, i.e. 
-```
-... t_sell,m-1 < t_buy,k < t_sell,m < t_buy,k+1 ...
-```
+
+![.. t_{sell,m-1} < t_{buy,k} < t_{sell,m} < t_{buy,k+1} ...](https://latex.codecogs.com/svg.latex?..%20t_%7Bsell%2Cm-1%7D%20%3C%20t_%7Bbuy%2Ck%7D%20%3C%20t_%7Bsell%2Cm%7D%20%3C%20t_%7Bbuy%2Ck&plus;1%7D%20...)
 
 ## Modes of Balances
 
-The signals t_buy,k, t_sell,m are defined as above. Balance is a function of the capital available after selling shares of a stock.
+The signals ![t_{buy,k}, t_{sell,m}](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%2Ck%7D%2C%20t_%7Bsell%2Cm%7D) are defined as above. Balance is a function of the capital available after selling shares of a stock.
 
 The sell signal happens at t_sell,m. The shares are sold the day after, i.e. at time 1+t_sell,m. 
 Balance depends on the price signal at time 1+t_sell,m. 
-```
-balance(t_sell,m) = shares * price(1 + t_sell,m) 
-```
 
+![balance(t_{sell,m}) = shares * price(1 + t_{sell,m}) ](https://latex.codecogs.com/svg.latex?balance%28t_%7Bsell%2Cm%7D%29%20%3D%20shares%20*%20price%281%20&plus;%20t_%7Bsell%2Cm%7D%29)
 
 * open:
 * close: 
@@ -55,9 +59,11 @@ balance(t_sell,m) = shares * price(1 + t_sell,m)
 
 ## Other Quantities
 
-The signals t_buy,k, t_sell,m are defined as above. 
+The signals ![t_{buy,k}, t_{sell,m}](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%2Ck%7D%2C%20t_%7Bsell%2Cm%7D) are defined as above. 
 Profit is the first derivative of the balance function.
-```
-profit(t_sell,m) = profit(t_sell,m; t_sell,m-1) = balance(t_sell,m) - balance(t_sell,m-1)  
-```
+
+![\begin{array}{lcl}
+profit(t_{sell,m}) &=& profit(t_{sell,m}; t_{sell,m-1}) \\
+&=&balance(t_{sell,m}) - balance(t_{sell,m-1})
+\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20profit%28t_%7Bsell%2Cm%7D%29%20%26%3D%26%20profit%28t_%7Bsell%2Cm%7D%3B%20t_%7Bsell%2Cm-1%7D%29%20%5C%5C%20%26%3D%26balance%28t_%7Bsell%2Cm%7D%29%20-%20balance%28t_%7Bsell%2Cm-1%7D%29%20%5Cend%7Barray%7D)
 
