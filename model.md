@@ -5,7 +5,14 @@ We introduce the modeling notation used in LoSTanSiBLE.
 ## Trading Intervals
 
 We show the timely sequence of events when the buy/sell signals are available and orders can be placed.
-Trading runs in intervals. LoSTanSiBLE computes buy and sell signals at the end of business day for the next business day.
+Trading runs in intervals. LoSTanSiBLE computes buy/sell/hold signals _s_ at the end of each business day for the next business day. The timeline is expressed as follows
+
+![\begin{array}{lcl}
+t_{s}&:& \text{signal at time s, i.e. at the end of business day s}\\
+t_{s+1}&:& \text{signal at time s+1, i.e. at the end of the next business day}
+\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20t_%7Bs%7D%26%3A%26%20%5Ctext%7Bsignal%20at%20time%20s%2C%20i.e.%20at%20the%20end%20of%20business%20day%20s%7D%5C%5C%20t_%7Bs&plus;1%7D%26%3A%26%20%5Ctext%7Bsignal%20at%20time%20s&plus;1%2C%20i.e.%20at%20the%20end%20of%20the%20next%20business%20day%7D%20%5Cend%7Barray%7D)
+
+The image below shows the sequence of events. During a business day, the stock price has an open price, a high and low price, as well as a closing price. The example below also illustrates what actions follow after a buy signal.
 
 [[/images/TradingInterval.png|Trading Interval]]
 
@@ -21,10 +28,19 @@ I(t) &=&  \text{SELL}, \text{at time } t \text{ the indicator generates a sell s
 As a result, we define the following sets comprising all times t at which the indicator generates a signal.
 
 ![\begin{array}{lcl}
-t_{buy} &=&  \{ t: I(t) = \text{BUY}\} \\
-t_{sell} &=& \{ t: I(t) = \text{SELL}\}
-\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20t_%7Bbuy%7D%20%26%3D%26%20%5C%7B%20t%3A%20I%28t%29%20%3D%20%5Ctext%7BBUY%7D%5C%7D%20%5C%5C%20t_%7Bsell%7D%20%26%3D%26%20%5C%7B%20t%3A%20I%28t%29%20%3D%20%5Ctext%7BSELL%7D%5C%7D%20%5Cend%7Barray%7D)
+t_{buy} &: =&  \{ t_s = t_{s=buy} : I(t_s) = \text{BUY}\} \\
+t_{sell} &: =& \{ t_s = t_{s=sell} : I(t_s) = \text{SELL}\}
+\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20t_%7Bbuy%7D%20%26%3A%20%3D%26%20%5C%7B%20t_s%20%3D%20t_%7Bs%3Dbuy%7D%20%3A%20I%28t_s%29%20%3D%20%5Ctext%7BBUY%7D%5C%7D%20%5C%5C%20t_%7Bsell%7D%20%26%3A%20%3D%26%20%5C%7B%20t_s%20%3D%20t_%7Bs%3Dsell%7D%20%3A%20I%28t_s%29%20%3D%20%5Ctext%7BSELL%7D%5C%7D%20%5Cend%7Barray%7D)
 
+We add an index to each element of ![t_buy](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%7D) to distinguish them. There is the following relation along the time axis. The kth-BUY signal is at time
+
+![t_{buy,k} = t_{s=buy,k}](https://latex.codecogs.com/svg.latex?t_%7Bbuy%2Ck%7D%20%3D%20t_%7Bs%3Dbuy%2Ck%7D)
+
+The signal after the kth-BUY signal at the end of the next business day is at time
+
+![t_{s=buy(k),1} = t_{s+1}](https://latex.codecogs.com/svg.latex?t_%7Bs%3Dbuy%28k%29%2C1%7D%20%3D%20t_%7Bs&plus;1%7D)
+
+where buy(k) is the kth-BUY signal.
 
 The elements of ![t_buy](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%7D)
 and ![t_sell](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%7D) can be ordered.
