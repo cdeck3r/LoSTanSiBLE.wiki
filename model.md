@@ -45,10 +45,10 @@ where buy(k) is the kth-BUY signal.
 The elements of ![t_buy](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%7D)
 and ![t_sell](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%7D) can be ordered.
 
-![\begin{array}{c}
+![\begin{array}{l}
 t_{buy,0} < t_{buy,1} < .. < t_{buy,k} < t_{buy,k+1} < .. < t_{buy,n} , \\
 \text{where } t_{buy,k} \text{ happens before } t_{buy,k+1}
-\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Bc%7D%20t_%7Bbuy%2C0%7D%20%3C%20t_%7Bbuy%2C1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Ck%7D%20%3C%20t_%7Bbuy%2Ck&plus;1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Cn%7D%20%2C%20%5C%5C%20%5Ctext%7Bwhere%20%7D%20t_%7Bbuy%2Ck%7D%20%5Ctext%7B%20happens%20before%20%7D%20t_%7Bbuy%2Ck&plus;1%7D%20%5Cend%7Barray%7D)
+\end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Bl%7D%20t_%7Bbuy%2C0%7D%20%3C%20t_%7Bbuy%2C1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Ck%7D%20%3C%20t_%7Bbuy%2Ck&plus;1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Cn%7D%20%2C%20%5C%5C%20%5Ctext%7Bwhere%20%7D%20t_%7Bbuy%2Ck%7D%20%5Ctext%7B%20happens%20before%20%7D%20t_%7Bbuy%2Ck&plus;1%7D%20%5Cend%7Barray%7D)
 
 The same applies for ![t_sell,n](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%2Cn%7D).
 
