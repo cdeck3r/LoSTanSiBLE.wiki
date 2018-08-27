@@ -1,13 +1,13 @@
 # Modeling
 
-We introduce the modeling notation used in LoSTanSiBLE. 
+We introduce the modeling notation used in LoSTanSiBLE.
 
 ## Trading Intervals
 
 We show the timely sequence of events when the buy/sell signals are available and orders can be placed.
-Trading runs in intervals. LoSTanSiBLE computes buy and sell signals at the end of business day for the next business day. 
+Trading runs in intervals. LoSTanSiBLE computes buy and sell signals at the end of business day for the next business day.
 
-tbd.
+[[/images/TradingInterval.png|Trading Interval]]
 
 ## Buy/Sell Signal
 
@@ -15,7 +15,7 @@ The buy/sell signals are derived from a [technical indicator](https://en.wikiped
 
 ![\begin{array}{lcl}
 I(t) &=&  \text{BUY}, \text{at time } t \text{ the indicator generates a buy signal.} \\
-I(t) &=&  \text{SELL}, \text{at time } t \text{ the indicator generates a sell signal.} 
+I(t) &=&  \text{SELL}, \text{at time } t \text{ the indicator generates a sell signal.}
 \end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20I%28t%29%20%26%3D%26%20%5Ctext%7BBUY%7D%2C%20%5Ctext%7Bat%20time%20%7D%20t%20%5Ctext%7B%20the%20indicator%20generates%20a%20buy%20signal.%7D%20%5C%5C%20I%28t%29%20%26%3D%26%20%5Ctext%7BSELL%7D%2C%20%5Ctext%7Bat%20time%20%7D%20t%20%5Ctext%7B%20the%20indicator%20generates%20a%20sell%20signal.%7D%20%5Cend%7Barray%7D)
 
 As a result, we define the following sets comprising all times t at which the indicator generates a signal.
@@ -26,17 +26,17 @@ t_{sell} &=& \{ t: I(t) = \text{SELL}\}
 \end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20t_%7Bbuy%7D%20%26%3D%26%20%5C%7B%20t%3A%20I%28t%29%20%3D%20%5Ctext%7BBUY%7D%5C%7D%20%5C%5C%20t_%7Bsell%7D%20%26%3D%26%20%5C%7B%20t%3A%20I%28t%29%20%3D%20%5Ctext%7BSELL%7D%5C%7D%20%5Cend%7Barray%7D)
 
 
-The elements of ![t_buy](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%7D) 
+The elements of ![t_buy](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%7D)
 and ![t_sell](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%7D) can be ordered.
 
 ![\begin{array}{c}
 t_{buy,0} < t_{buy,1} < .. < t_{buy,k} < t_{buy,k+1} < .. < t_{buy,n} , \\
-\text{where } t_{buy,k} \text{ happens before } t_{buy,k+1} 
+\text{where } t_{buy,k} \text{ happens before } t_{buy,k+1}
 \end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Bc%7D%20t_%7Bbuy%2C0%7D%20%3C%20t_%7Bbuy%2C1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Ck%7D%20%3C%20t_%7Bbuy%2Ck&plus;1%7D%20%3C%20..%20%3C%20t_%7Bbuy%2Cn%7D%20%2C%20%5C%5C%20%5Ctext%7Bwhere%20%7D%20t_%7Bbuy%2Ck%7D%20%5Ctext%7B%20happens%20before%20%7D%20t_%7Bbuy%2Ck&plus;1%7D%20%5Cend%7Barray%7D)
 
-The same applies for ![t_sell,n](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%2Cn%7D). 
+The same applies for ![t_sell,n](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bsell%2Cn%7D).
 
-The technical indicator alternates buy and sell signals with each other, i.e. 
+The technical indicator alternates buy and sell signals with each other, i.e.
 
 ![.. t_{sell,m-1} < t_{buy,k} < t_{sell,m} < t_{buy,k+1} ...](https://latex.codecogs.com/svg.latex?..%20t_%7Bsell%2Cm-1%7D%20%3C%20t_%7Bbuy%2Ck%7D%20%3C%20t_%7Bsell%2Cm%7D%20%3C%20t_%7Bbuy%2Ck&plus;1%7D%20...)
 
@@ -44,26 +44,25 @@ The technical indicator alternates buy and sell signals with each other, i.e.
 
 The signals ![t_{buy,k}, t_{sell,m}](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%2Ck%7D%2C%20t_%7Bsell%2Cm%7D) are defined as above. Balance is a function of the capital available after selling shares of a stock.
 
-The sell signal happens at t_sell,m. The shares are sold the day after, i.e. at time 1+t_sell,m. 
-Balance depends on the price signal at time 1+t_sell,m. 
+The sell signal happens at t_sell,m. The shares are sold the day after, i.e. at time 1+t_sell,m.
+Balance depends on the price signal at time 1+t_sell,m.
 
 ![balance(t_{sell,m}) = shares * price(1 + t_{sell,m}) ](https://latex.codecogs.com/svg.latex?balance%28t_%7Bsell%2Cm%7D%29%20%3D%20shares%20*%20price%281%20&plus;%20t_%7Bsell%2Cm%7D%29)
 
 * open:
-* close: 
-* best: 
-* worst: 
-* mean: 
-* random: 
+* close:
+* best:
+* worst:
+* mean:
+* random:
 
 
 ## Other Quantities
 
-The signals ![t_{buy,k}, t_{sell,m}](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%2Ck%7D%2C%20t_%7Bsell%2Cm%7D) are defined as above. 
+The signals ![t_{buy,k}, t_{sell,m}](https://latex.codecogs.com/svg.latex?%5Cinline%20t_%7Bbuy%2Ck%7D%2C%20t_%7Bsell%2Cm%7D) are defined as above.
 Profit is the first derivative of the balance function.
 
 ![\begin{array}{lcl}
 profit(t_{sell,m}) &=& profit(t_{sell,m}; t_{sell,m-1}) \\
 &=&balance(t_{sell,m}) - balance(t_{sell,m-1})
 \end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20profit%28t_%7Bsell%2Cm%7D%29%20%26%3D%26%20profit%28t_%7Bsell%2Cm%7D%3B%20t_%7Bsell%2Cm-1%7D%29%20%5C%5C%20%26%3D%26balance%28t_%7Bsell%2Cm%7D%29%20-%20balance%28t_%7Bsell%2Cm-1%7D%29%20%5Cend%7Barray%7D)
-
