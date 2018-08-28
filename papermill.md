@@ -1,10 +1,24 @@
 # Automating Jupyter Notebooks 
 
-There is an ongoing discussion on the use of jupyter notebooks for production. 
+[Jupyter notebooks](http://jupyter.org/) are a ubiquitous tool within data science activities. When it comes to production, these notebooks need to run unattended and repeatably using various sets of given parameters - in short: automated. However, there is an ongoing discussion on the use of jupyter notebooks for production system.  
+I selected two recent op-eds with strong opposed opinions.
 
-## pynb
+* [5 reasons why jupyter notebooks suck](https://towardsdatascience.com/5-reasons-why-jupyter-notebooks-suck-4dc201e27086) by Alexander Mueller (Former Lead Data Scientist @ Minodes, Founder of Hackerstolz)
+* [Beyond Interactive: Notebook Innovation at Netflix](https://medium.com/netflix-techblog/notebook-innovation-591ee3221233) by Michelle Ufford, M Pacer, Matthew Seal, and Kyle Kelley from the [Netflix Technology Blog](https://medium.com/@NetflixTechBlog)
 
-tbd.
+Alexander emphasizes very good points from a software engineering perspective, e.g. the difficulty of using linters and powerful testing frameworks such as pytest with notebooks, the support by established IDEs, version control, or problems by non-linear cell based execution. On the other side, the Netflix article reports about the pervasive use of notebooks in their large scale data pipelines. They have created some tool support for parametrization, summarization and scheduling notebooks.
+
+In the sections below, I report about my attempts for automating jupyter notebooks.
+
+## pynb: Jupyter Notebooks as Python with embedded Markdown
+
+I got to aware of [pynb](https://github.com/minodes/pynb) by Alexander's article. The idea is basically to describe a notebook in python instead of the jupyter's ipynb JSON format. pynb includes actually all the features I like about jupyter notebooks, but comes with the comfort of good code versioning and testing. 
+
+pynb notebooks 
+* can be plain python; therewith executable in lighter python environments.
+* support parameters from CLI, which makes them easily scriptable.
+* can be exported to jupyters ipynb format; and created from existing jupyter notebooks as well.
+
 
 ## Automating Jupyter Notebooks using papermill
 
