@@ -1,7 +1,8 @@
 [Home](Home)
 
-* [Trello board](https://trello.com/b/5fn9O35r)
-* [Example on Order Fees](orderfees)
+* [Motivational Example](orderfees)
+* [Learning Expectations](learning)
+* [Project Trello board](https://trello.com/b/5fn9O35r)
 
 **Details of Design (DoD)**
 
