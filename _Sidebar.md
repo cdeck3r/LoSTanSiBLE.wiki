@@ -7,7 +7,7 @@
 
 * [Assumptions and Problem Statement](problem)
 * [Modeling Notation](model)
-* Overall System Design
+* [Overall System Design](sysdesign)
 * [Development Environment](devenv)
 
 **Details of Implementation (DoI)**
