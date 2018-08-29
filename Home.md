@@ -11,7 +11,8 @@ Primary target group are traders, in particular individuals, who
 * due to the bullet point above, experience high fees when trading. We will consider the fees as high, if the minimum transaction fee makes up a significant single digit percentage of the amount of invested capital for a stock. See the [example](orderfees) on order fees. 
 
 **Key takeaway (see [example](orderfees))**
-> For low volume trading, the order fees reduce significantly the gross profit of the target group.
+> For low volume trading, the order fees significantly reduce a trader's gross profit.
+
 
 For this group of traders, LoSTanSiBLE aims to provide some algorithmic support. The objective is to make them successful at the stock market.
 
