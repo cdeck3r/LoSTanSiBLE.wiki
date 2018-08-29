@@ -18,6 +18,6 @@
 * [Multi Stock Trading](multistocktrading)
 * [Run Jupyter Notebooks w/ Params](papermill)
 
-**Journal**
+**Notes**
 
 * [Development Notes](devnotes)
