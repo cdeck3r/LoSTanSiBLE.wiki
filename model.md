@@ -85,6 +85,8 @@ profit(t_{sell,m}) &=& profit(t_{sell,m}; t_{sell,m-1}) \\
 &=&balance(t_{sell,m}) - balance(t_{sell,m-1})
 \end{array}](https://latex.codecogs.com/svg.latex?%5Cbegin%7Barray%7D%7Blcl%7D%20profit%28t_%7Bsell%2Cm%7D%29%20%26%3D%26%20profit%28t_%7Bsell%2Cm%7D%3B%20t_%7Bsell%2Cm-1%7D%29%20%5C%5C%20%26%3D%26balance%28t_%7Bsell%2Cm%7D%29%20-%20balance%28t_%7Bsell%2Cm-1%7D%29%20%5Cend%7Barray%7D)
 
+**Note:** In LoSTanSiBLE, the balance calculation is part of the [DepotManager](DepotManager) and considers [order fees](orderfees) and [tax](taxcalculation). As a result, the profit is always the net profit.
+
 ### False Signal
 
 A false signal can only be evaluated retrospectively. By looking in the past, we can evaluate, whether the buy/sell signals resulted in a positive outcome. We briefly describe two types of false signals. Recap first, the technical indicator alternates buy and sell signals with each other, i.e.
