@@ -1,13 +1,14 @@
 # Learning Expectations
 
-I want to better understand how to build data products. 
+This project is about the engineering of data products. In this kind of software system, data is more than just an input. Data intensive software improves the service behavior. 
 
-* How to design data driven software systems?
-* How to document or communicate ideas / se
+I want to ...
+* ... learn design concepts and abstractions, which can repeatedly applied when building data products.
+* ... find approaches to quickly move from exploratory data analysis to testable software components and further to deploy-able components, which can be repeatable run using various sets of data and parameters.
+* ... to weave the behavioral mix of synchronous / asynchronous / time-controlled software components together.
+* ... systematically derive best practices of data product engineering.
 
-In reporting my approach, I want to find answers 
-
-_Work in progress. TBD._
+While reporting about this endeavour, I want to better understand the engineering of data products.
 
 ## Data adds a new Thrill
 
