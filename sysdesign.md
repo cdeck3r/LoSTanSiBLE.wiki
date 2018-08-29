@@ -11,7 +11,7 @@ Major components:
 * Price prediction: RNN or similar DL time series predictor
 * Confirmator: support the trend indicated by buy/sell signal
 
-[[images/sysdesign.png]]
+[[/images/SystemDesign.png|System Design]]
 
 The design shall support the investigation on parameters specifically suitable for a selected single stock. We want to map the hyperparameter space (P) and gain an understanding of the effects of various parameter sets.
 
@@ -20,4 +20,4 @@ The design shall support the investigation on parameters specifically suitable f
 
 The confirmator shall support the trend indicated by buy/sell signal. The following sketch illustrates the concepts when confirm or reject a buy signal.
 
-[[iamges/confirmator.png]]
+[[/images/confirmator.png|Confirmator]]
