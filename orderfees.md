@@ -1,6 +1,6 @@
 # Motivation Example: Order / Transaction Fees
 
-In LoSTanSiBLE limited resources strongly constrain the trader. Fees, taxes and a limited budget lead to a single stock investments, i.e. trader only buy or sell shares of a single stock. Portfolio diversity is virtually not affordable.
+In LoSTanSiBLE limited resources strongly constrain a trader. Fees, taxes and a limited budget lead to a single stock investments, i.e. traders only buy or sell shares of a single stock. Portfolio diversity is virtually not affordable.
 
 The fees have a significant impact on investment decisions in LoSTanSiBLE. In a [survey on online brokers](https://discountbroker-vergleich.de/ordergebuehren-vergleich-inklusive-fremdkosten/), the the minimum regular order / transaction fee I could find is about EUR 5,- in Germany. (OnGiro is an surprising exception, but does not currently support OTC.) Regular means I do not account for new customer / special offer discounts. With a volume of EUR 1000,- to invest, a buy and sell order costs about EUR 10,-. Additionally, there is a 25% tax on all profits. Here is the complete example: 
 
