@@ -1,6 +1,6 @@
 # Learning Expectations
 
-This project is about the engineering of data products. In this kind of software system, data is more than just an input. Data intensive software improves the service behavior. 
+This project is about the engineering of data products. In this kind of software system, data is more than just an input. Data products are data intensive software systems improving a service's behavior. 
 
 I want to ...
 * ... learn design concepts and abstractions, which can repeatedly applied when building data products.
