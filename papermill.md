@@ -1,28 +1,54 @@
 # Automating Jupyter Notebooks 
 
-[Jupyter notebooks](http://jupyter.org/) are a ubiquitous tool within data science activities. When it comes to production, these notebooks need to run unattended and repeatably using various sets of given parameters - in short: automated. However, there is an ongoing discussion on the use of jupyter notebooks for production system.  
+[Jupyter notebooks](http://jupyter.org/) are a ubiquitous tool in almost all sorts of data science activities. When it comes to production, these notebooks need to run unattended and repeatably using various sets of given parameters - in short: _automated_. However, there is an ongoing discussion about the use of jupyter notebooks for production systems.  
 I selected two recent op-eds with strong opposed opinions.
 
 * [5 reasons why jupyter notebooks suck](https://towardsdatascience.com/5-reasons-why-jupyter-notebooks-suck-4dc201e27086) by Alexander Mueller (Former Lead Data Scientist @ Minodes, Founder of Hackerstolz)
 * [Beyond Interactive: Notebook Innovation at Netflix](https://medium.com/netflix-techblog/notebook-innovation-591ee3221233) by Michelle Ufford, M Pacer, Matthew Seal, and Kyle Kelley from the [Netflix Technology Blog](https://medium.com/@NetflixTechBlog)
 
-Alexander emphasizes very good points from a software engineering perspective, e.g. the difficulty of using linters and powerful testing frameworks such as pytest with notebooks, the support by established IDEs, version control, or problems by non-linear cell based execution. On the other side, the Netflix article reports about the pervasive use of notebooks in their large scale data pipelines. They have created some tool support for parametrization, summarization and scheduling notebooks.
+Alexander emphasizes very good points from a software engineering perspective, e.g. the difficulty of using linters and powerful testing frameworks such as pytest with notebooks, the support by established IDEs, version control, or problems by non-linear cell based execution. On the other side, the Netflix article reports about the pervasive use of notebooks in their large scale data pipelines. They have created some tool support for parametrization, summarization and scheduling of notebooks.
 
-In the sections below, I report about my attempts for automating jupyter notebooks.
+In the sections below, I report about my attempts for automating jupyter notebooks. My basic requirements are summarized as follows:
+
+* start with a jupyter notebook (for dev), but let the code run automated in a lighter (prod) python environment
+* support parameters from CLI
+* good code versioning, testing, collaboration capabilities
+* make the code (re-)useable in established IDEs
+* if necessary, return to jupyter and iterate the code therein before providing to the prod environment again
+* minimize the manual effort adapting the notebook / code to run in jupyter (in dev) or plain python (in prod)
 
 ## pynb: Jupyter Notebooks as Python with embedded Markdown
 
-I got to aware of [pynb](https://github.com/minodes/pynb) by Alexander's article. The idea is basically to describe a notebook in python instead of the jupyter's ipynb JSON format. pynb includes actually all the features I like about jupyter notebooks, but comes with the comfort of good code versioning and testing. 
+I got aware of [pynb](https://github.com/minodes/pynb) by Alexander's article. The idea is basically to describe a notebook in plain python instead of the jupyter's ipynb JSON format. pynb includes actually all the features I like about jupyter notebooks, but comes with the comfort of good code versioning and testing. An exceptional feature is the that the python code can be exported back as jupyter notebook. 
 
-pynb notebooks 
-* can be plain python; therewith executable in lighter python environments.
+pynb (python) notebooks 
+* are in plain python; therewith executable in lighter environments without ipython.
 * support parameters from CLI, which makes them easily scriptable.
-* can be exported to jupyters ipynb format; and created from existing jupyter notebooks as well.
+* are in a round-trip format: they are created from existing jupyter notebooks; can be converted back in jupyter's ipynb format.
 
+pynb sounds like the ideal solution for my basic requirements. However, here are the drawbacks I experienced:
+
+* CLI parameter support requires to change the code to accept parameters in the `def cells(...)` function header and later on parameter assignment within the exported code. This is not fatal. However, when doing the round-trip, i.e. convert it back into jupyter and then again into pynb's format, the modification are partially gone; specifically the parameter declaration in the `cells(..)' function header.
+* Running the code from CLI (using parameters) uses the pynb utility. It still has dependencies to ipython. 
+
+My solution approach provides a novel CLI utility for pynb. It is independent from ipython and reduces the effort to provide pynb notebooks with CLI parameters. 
+
+Read more on pynbcli.
 
 ## Automating Jupyter Notebooks using papermill
 
 An [article on medium](https://medium.com/netflix-techblog/notebook-innovation-591ee3221233) by Netflix introduced papermill. [Papermill](https://github.com/nteract/papermill) parameterizes, executes, and analyzes jupyter notebooks.
+I go into details about the usage, but beforehand I summarize my impressions.
+
+### Light and Shadow
+
+It is amazing what papermill can do. I love the CLI parameter support. Using papermill, one tags a cell as 'parameters'. Afterwards, using the papermill utility on the CLI to run the notebook, it creates - during runtime - a new cell right after the `parameter'-tagged cell with a new set of parameter assignments fueled from the CLI. Virtually, it injects the parameters as new code - no manual code change required when running from CLI. As a result of the execution, papermill creates a new jupyter notebook with the injected parameters and the updated output cells containing the results; therefore documenting the run. A nice add-on is the capability to write and read records containing all provided parameters in the notebook file. Developers can further add their own data to this record and store and access relevant information for further processing. In this way, notebooks serve as data source for the next steps within the pipeline. 
+
+Great! Story done... Not quite. Here are the drawbacks I noted. 
+
+* Runtime
+* Dependencies to ipython: It is obvious as papermill modifies and runs jupyter notebooks. However, it adds effort for creating and maintaining the prod environment. 
+* Installation issues made it necessary for me to design a separate jupyter notebook to install papermill within virtualenv. Maybe, I am incapable. However, it adds to my remark on the maintenance effort of ipython dependencies. Below I comment on this situation and my solution in detail.
 
 ### Installation
 
