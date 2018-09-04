@@ -46,8 +46,8 @@ It is amazing what papermill can do. I love the CLI parameter support. Using pap
 
 Great! Story done... Not quite. Here are the drawbacks I noted. 
 
-* Runtime
-* Dependencies to ipython: It is obvious as papermill modifies and runs jupyter notebooks. However, it adds effort for creating and maintaining the prod environment. 
+* Runtime: It takes more time to run a jupyter notebook than the code on the CLI. I believe, this can be reduced. However, it possibly requires additional manual effort, e.g. removing charts etc. As a consequence, we will loose some major advantages of using jupyter notebooks. 
+* Dependencies to ipython: It is obvious as papermill modifies and runs jupyter notebooks. However, these dependencies add effort for creating and maintaining the prod environment. 
 * Installation issues made it necessary for me to design a separate jupyter notebook to install papermill within virtualenv. Maybe, I am incapable. However, it adds to my remark on the maintenance effort of ipython dependencies. Below I comment on this situation and my solution in detail.
 
 ### Installation
