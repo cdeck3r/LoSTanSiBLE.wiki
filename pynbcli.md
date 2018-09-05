@@ -58,7 +58,7 @@ Close to code generation
 
 ### Bytecode Hacking
 
-The compiled python code is modified on the fly. Vijay provides a good introduction in his [blog](http://www.bravegnu.org/blog/python-byte-code-hacks.html). Here is the idea. (Note: I have not tried bytecode hacking.)
+The compiled python code is modified on the fly. Vijay provides a good introduction in his [blog](http://www.bravegnu.org/blog/python-byte-code-hacks.html). Artem Golubin illustrates another [quick start](https://rushter.com/blog/python-bytecode-patch/). Here is the idea. (Note: I have not tried bytecode hacking.)
 
 **Idea:** Either add the function call for setting the parameter variables to CLI values at the appropriate position, or alternatively, modify the existing setting of parameter.
 
