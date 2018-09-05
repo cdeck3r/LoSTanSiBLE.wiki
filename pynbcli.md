@@ -37,15 +37,15 @@ Making the parameter variables global meant to add `global` keyword to all of th
 
 This approach was developed partially in parallel to the previous one. 
 
-Idea: Macros and/or inline code are instruments realizing code injection. 
+**Idea:** Macros and/or inline code are instruments realizing code injection. 
 
-Problem: Macros and inline code is exotic in python. There are a few approaches. For instance, ... However, it simply did not work for my use case. 
+**Problem:** Macros and inline code is exotic in python. There are a few approaches. For instance, ... However, it simply did not work for my use case. 
 
 ### Decorators
 
 I learned a lot about decorators and realized that the variables can be decorated, too. This is often used in pythonic OO programming where instance variables are accessed using properties realizing an elegant getter/setter style. 
 
-**Idea: **pack `def cells()` in an class, define all CLI variables as properties. When accessed from within `def cells()` the property decorator sets the variable _at the very first access_ with the value from the CLI. All following assignments behavior regularly.
+**Idea:** pack `def cells()` in an class, define all CLI variables as properties. When accessed from within `def cells()` the property decorator sets the variable _at the very first access_ with the value from the CLI. All following assignments behavior regularly.
 
 **Problem:** Scoping. The variables in `def cells()` are in the local scope of the function, while the decorated variables of the object have a different scope. To make this work, I have to replace each parameter variable `var` by `self.var`.
 
