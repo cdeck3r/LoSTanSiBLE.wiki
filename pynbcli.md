@@ -19,7 +19,7 @@ parameter variables
 
 ## Technical Implementation
 
-pynbcli utilizes dynamic code generation. Basically, the `def cells()` function from pynb is embedded into an class with some additional methods to hand over CLI parameters. pynbcli's main action is to augment `def cells()` at the beginning with an inner function definition, `set_cli_param()`, which re-assigns parameter variables when called. The developer has to include the call to `set_cli_param()` at an appropriate place within `def cells()`, therewith overwriting parameter variables with values fueled from the CLI. Regardless, whether the parameter values was previously set or even existed before, `set_cli_param()` will assign the CLI parameter value, effectively define a new variable.
+pynbcli utilizes dynamic code generation. Basically, the `def cells()` function from pynb is embedded into an class with some additional methods to hand over CLI parameters. pynbcli's main action is to augment `def cells()` at the beginning with an inner function definition, `set_cli_params()`, which re-assigns parameter variables when called. The developer has to include the call to `set_cli_params()` at an appropriate place within `def cells()`, therewith overwriting parameter variables with values fueled from the CLI. Regardless, whether the parameter values was previously set or even existed before, `set_cli_params()` will assign the CLI parameter value, effectively define a new variable.
 
 The following figure depicts the code generation.
 
