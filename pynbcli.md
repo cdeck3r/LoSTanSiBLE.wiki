@@ -49,7 +49,7 @@ I learned a lot about decorators and realized that the variables can be decorate
 
 **Problem:** Scoping. The variables in `def cells()` are in the local scope of the function, while the decorated variables of the object have a different scope. To make this work, I have to replace each parameter variable `var` by `self.var`.
 
-**Learning: **
+**Learning:**
 I still do not fully understand decorators in all their details. Mostly, due to some syntax I am not used to. I am impressed what people come with using this powerful instrument. However, having seen so many examples on stackoverflow in various contexts, I can meanwhile follow the code and understand how it works. It makes me confident to decide whether a proposed decorator fits my needs or whether I am able to adapt it, even if I don not understand every single line. 
 
 ### Update `locals()`
