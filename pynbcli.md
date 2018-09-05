@@ -56,4 +56,10 @@ I still do not fully understand decorators in all their details. Mostly, due to 
 
 Close to code generation 
 
+### Bytecode Hacking
 
+The compiled python code is modified on the fly. Vijay provides a good introduction in his [blog](http://www.bravegnu.org/blog/python-byte-code-hacks.html). Here is the idea. (Note: I have not tried bytecode hacking.)
+
+**Idea:** Either add the function call for setting the parameter variables to CLI values at the appropriate position, or alternatively, modify the existing setting of parameter.
+
+**Problem:** In either way, it is difficult to find the right spot to take action. It cannot be said that the fix always happen at the same place in the bytecode. The existing variable assignment may require an earlier or later fix. Having the developer to include the hook explicitly, gives him more control when to change the parameters. 
