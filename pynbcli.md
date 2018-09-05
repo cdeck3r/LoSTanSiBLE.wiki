@@ -24,18 +24,18 @@ pynbcli utilizes dynamic code generation. Basically, the `def cells()` function 
 ```python
 
 class PYNBCLI
-    # added by codegen
+    # added by pynbcli codegen
     def __init__(self, param_var = 100):
         self.param_var = param_var
-    # /added by codegen
+    # /added 
 
     def cells(self):
-        # added by codegen
+        # added by pynbcli codegen
         param_var = None
         def set_cli_params():
             nonlocal param_var
             param_var = self.param_var
-        # /added by codegen
+        # /added
 
         # original content: parameter values from notebook
         param_var = value
