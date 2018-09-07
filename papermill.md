@@ -111,4 +111,4 @@ Afterwards, the jupyter notebook consumes the parameter file.
 1. Wrapper writes parameters into a configuration file
 1. Notebook consumes configuration file and runs
 
-Inspired by "Using built-in data structure" from https://hackernoon.com/4-ways-to-manage-the-configuration-in-python-4623049e841b
+Inspired by ["Using built-in data structure"](https://hackernoon.com/4-ways-to-manage-the-configuration-in-python-4623049e841b). A concrete implementation can be found on [stackoverflow](https://stackoverflow.com/a/48414195).
